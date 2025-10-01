@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Substance Use Monitoring / Safety Policy</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+  body {
+    font-family: "Inter", sans-serif;
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #e2e8f0;
+    margin: 0;
+    padding: 20px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #f87171;
+  }
+
+  .dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    max-width: 1400px;
+    margin: auto;
+    grid-auto-rows: 320px;
+  }
+
+  .card {
+    background: #1e293b;
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  }
+  .card h2 {
+    font-size: 16px;
+    color: #f87171;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+
+  .info-box {
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    padding: 6px;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  canvas {
+    max-height: 180px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🚨 Substance Use Monitoring / Safety Policy</h1>
+</header>
+
+<div class="dashboard">
+  <!-- Policy Compliance -->
+  <div class="card">
+    <h2>Policy Compliance</h2>
+    <div class="info-box">Current Compliance Level</div>
+    <canvas id="complianceGauge"></canvas>
+  </div>
+
+  <!-- Incident Trend -->
+  <div class="card">
+    <h2>Incident Trend (Last 30 days)</h2>
+    <canvas id="incidentChart"></canvas>
+  </div>
+
+  <!-- Substance Alerts -->
+  <div class="card">
+    <h2>Substance Alerts</h2>
+    <canvas id="alertChart"></canvas>
+  </div>
+
+  <!-- Access Control Logs -->
+  <div class="card">
+    <h2>Access Control Logs</h2>
+    <div class="info-box">Last 7 Alerts</div>
+    <ul style="font-size:13px;list-style:none;padding-left:0;line-height:1.5;overflow-y:auto;">
+      <li>🚫 Unauthorized Entry — 14:20</li>
+      <li>⚠️ Suspicious Package — 12:45</li>
+      <li>✅ Cleared Inspection — 11:00</li>
+      <li>🚫 Prohibited Substance Detected — 09:30</li>
+      <li>✅ Safety Scan Passed — 08:15</li>
+      <li>⚠️ Manual Check Required — 07:50</li>
+      <li>✅ Safety Check Passed — 07:20</li>
+    </ul>
+  </div>
+</div>
+
+<script>
+/* Compliance Gauge (ใช้ Doughnut แบบ Half Circle) */
+new Chart(document.getElementById('complianceGauge'), {
+  type: 'doughnut',
+  data: {
+    datasets: [{
+      data:[92,8],
+      backgroundColor:['#22c55e','#334155'],
+      borderWidth:0
+    }]
+  },
+  options: {
+    rotation: -90,
+    circumference: 180,
+    cutout:'70%',
+    plugins:{legend:{display:false}},
+    maintainAspectRatio: false
+  }
+});
+
+/* Incident Trend (Line Chart) */
+new Chart(document.getElementById('incidentChart'), {
+  type: 'line',
+  data: {
+    labels: ['Day-6','Day-5','Day-4','Day-3','Day-2','Day-1','Today'],
+    datasets: [{
+      label: 'Incidents',
+      data: [1,0,2,1,0,3,1],
+      borderColor: '#f87171',
+      backgroundColor: 'rgba(248,113,113,0.2)',
+      tension: 0.4,
+      fill: true,
+      pointRadius: 4
+    }]
+  },
+  options: {
+    maintainAspectRatio:false,
+    scales: {
+      x:{ticks:{color:'#94a3b8'}},
+      y:{ticks:{color:'#94a3b8'}, beginAtZero:true}
+    },
+    plugins:{legend:{labels:{color:'#94a3b8'}}}
+  }
+});
+
+/* Alerts Type (Pie Chart) */
+new Chart(document.getElementById('alertChart'), {
+  type: 'doughnut',
+  data: {
+    labels: ['Unauthorized Entry','Prohibited Substance','Suspicious Item','Cleared'],
+    datasets: [{
+      data: [3,2,1,4],
+      backgroundColor:['#ef4444','#f59e0b','#facc15','#22c55e'],
+      borderWidth:0
+    }]
+  },
+  options:{
+    maintainAspectRatio:false,
+    plugins:{legend:{labels:{color:'#94a3b8'}}}
+  }
+});
+</script>
+
+</body>
+</html>
